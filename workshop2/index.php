@@ -1,4 +1,60 @@
 
+<?php
+require_once 'functions.php';
+
+
+$featuredCourses = [
+
+    [
+        "title" => "Web Development",
+        "description" => "Learn HTML, CSS, JavaScript and modern web technologies.",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "6 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Programming",
+        "description" => "Develop problem-solving skills and learn programming.",
+        "category" => [
+            "Level" => "Intermediate",
+            "Length" => "8 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Database Management",
+        "description" => "Explore databases, SQL and data management.",
+        "category" => [
+            "Level" => "Beginner",
+            "Length" => "4 weeks"
+        ]
+    ],
+
+    [
+        "title" => "Mathematics",
+        "description" => "Improve your mathematical and analytical skills.",
+        "category" => [
+            "Level" => "Advanced",
+            "Length" => "5 weeks"
+        ]
+    ]
+
+];
+
+
+require_once 'functions.php';
+
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+
+$courseSummaries = getCourseSummaries($featuredCourses);
+
+$totalWeeks = getTotalWeeks($featuredCourses);
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,12 +67,10 @@
 
 <body>
 
-    
     <header>
-        <h1> LearnHub</h1>
+        <h1>LearnHub</h1>
         <p>Your Gateway to Knowledge</p>
 
-        
         <nav>
             <a href="#home">Home</a>
             <a href="#courses">Courses</a>
@@ -26,11 +80,11 @@
         </nav>
     </header>
 
-
     <main>
 
-        
+        <!-- Home Section -->
         <section id="home">
+
             <h2>Learning is Better When We Learn Together.</h2>
 
             <p>
@@ -45,39 +99,97 @@
                     alt="Students collaborating and learning together">
                 <figcaption>Learn, Explore and Grow Together</figcaption>
             </figure>
+
         </section>
 
 
-        
+        <!-- Courses Section -->
         <section id="courses">
+
             <h2>Explore Learning Categories</h2>
 
             <p>Discover different subjects and expand your knowledge.</p>
 
-            <article>
-                <h3>Web Development</h3>
-                <p>Learn HTML, CSS, JavaScript and modern web technologies.</p>
-            </article>
 
-            <article>
-                <h3> Programming</h3>
-                <p>Develop problem-solving skills and learn programming.</p>
-            </article>
+            <!-- All Courses -->
 
-            <article>
-                <h3>Database Management</h3>
-                <p>Explore databases, SQL and data management.</p>
-            </article>
+            <h2>All Featured Courses</h2>
 
-            <article>
-                <h3>Mathematics</h3>
-                <p>Improve your mathematical and analytical skills.</p>
-            </article>
+            <?php foreach ($featuredCourses as $course): ?>
+
+                <article>
+
+                    <h3><?= $course["title"] ?></h3>
+
+                    <p><?= $course["description"] ?></p>
+
+                    <p>
+                        Level: <?= $course["category"]["Level"] ?>
+                    </p>
+
+                    <p>
+                        Duration: <?= formatDuration((int) $course["category"]["Length"]) ?>
+                    </p>
+
+                </article>
+
+            <?php endforeach; ?>
+
+
+            <!-- 3.1 ARRAY_FILTER / GET COURSES BY LEVEL -->
+
+            <h2>Beginner Courses</h2>
+
+            <p>Explore courses suitable for beginners.</p>
+
+            <?php foreach ($beginnerCourses as $course): ?>
+
+                <article>
+
+                    <h3><?= $course["title"] ?></h3>
+
+                    <p><?= $course["description"] ?></p>
+
+                    <p>
+                        Level: <?= $course["category"]["Level"] ?>
+                    </p>
+
+                    <p>
+                        Duration: <?= formatDuration((int) $course["category"]["Length"]) ?>
+                    </p>
+
+                </article>
+
+            <?php endforeach; ?>
+
+
+            <!-- 3.2-->
+
+            <h2>Course at a Glance</h2>
+
+            <ul>
+
+                <?php foreach ($courseSummaries as $summary): ?>
+
+                    <li><?= $summary ?></li>
+
+                <?php endforeach; ?>
+
+            </ul>
+
+
+            <!-- 3.3 ARRAY_REDUCE / GET TOTAL WEEKS -->
+
+            <h2>Total Study Time</h2>
+
+            <p>Total study time: <?= $totalWeeks ?> weeks</p>
+
         </section>
 
 
-        
+        <!-- Resources Section -->
         <section id="resources">
+
             <h2>Learning Resources</h2>
 
             <p>Everything you need to support your learning journey.</p>
@@ -99,11 +211,13 @@
                 <p>Explore documentation and references for different technologies.</p>
                 <a href="https://developer.mozilla.org/">Explore Documentation</a>
             </article>
+
         </section>
 
 
-    
+        <!-- Learning Companion Section -->
         <section id="companion">
+
             <h2>Your Personal Learning Companion</h2>
 
             <p>
@@ -125,11 +239,13 @@
                 <h3>Learning Goals</h3>
                 <p>Set learning goals and track your progress.</p>
             </article>
+
         </section>
 
 
-        
+        <!-- Multimedia Section -->
         <section id="media">
+
             <h2>Learn Through Multimedia</h2>
 
             <article>
@@ -149,11 +265,13 @@
                     Your browser does not support audio.
                 </audio>
             </article>
+
         </section>
 
 
-    
+        <!-- Announcements -->
         <aside>
+
             <h2>Latest Announcements</h2>
 
             <ul>
@@ -161,11 +279,13 @@
                 <li>New programming resources are available.</li>
                 <li>Explore our latest web development tutorials.</li>
             </ul>
+
         </aside>
 
 
         <!-- About Section -->
         <section id="about">
+
             <h2>About LearnHub</h2>
 
             <p>
@@ -174,13 +294,15 @@
                 Our goal is to encourage students to explore,
                 collaborate and learn new skills.
             </p>
+
         </section>
 
     </main>
 
 
-
+    <!-- Footer -->
     <footer>
+
         <h2>LearnHub</h2>
 
         <p>Your journey towards better learning starts here.</p>
@@ -191,8 +313,7 @@
             <a href="#resources">Resources</a>
             <a href="#about">About</a>
         </nav>
-
-        <p>&copy; 2026 LearnHub. All rights reserved.</p>
+        
     </footer>
 
 </body>
